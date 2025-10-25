@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown 表格制作与转换工具</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts for Material Symbols and Roboto Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <!-- SheetJS Library for Excel Parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Markdown 表格制作与转换工具</h1>
+      <p>轻松创建或将 Excel 文件转换为 Markdown 表格</p>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab-link active" onclick="openTab(event, 'creator')">
+          <span class="material-symbols-outlined">edit_square</span>
+          制作表格
+        </button>
+        <button class="tab-link" onclick="openTab(event, 'converter')">
+          <span class="material-symbols-outlined">file_upload</span>
+          Excel 转 Markdown
+        </button>
+      </div>
+
+      <!-- Tab 1: Markdown Table Creator -->
+      <div id="creator" class="tab-content" style="display: flex">
+        <div class="panel editor-panel">
+          <h2>
+            <span class="material-symbols-outlined">grid_on</span> 可视化编辑器
+          </h2>
+          <div class="controls">
+            <div class="control-group">
+              <button class="btn" id="add-row">
+                <span class="material-symbols-outlined">add</span> 添加行
+              </button>
+              <button class="btn" id="remove-row">
+                <span class="material-symbols-outlined">remove</span> 删除行
+              </button>
+            </div>
+            <div class="control-group">
+              <button class="btn" id="add-col">
+                <span class="material-symbols-outlined">add</span> 添加列
+              </button>
+              <button class="btn" id="remove-col">
+                <span class="material-symbols-outlined">remove</span> 删除列
+              </button>
+            </div>
+          </div>
+          <div id="table-editor-container"></div>
+        </div>
+        <div class="panel preview-panel">
+          <h2>
+            <span class="material-symbols-outlined">code</span> Markdown 预览
+          </h2>
+          <div class="controls">
+            <div class="control-group alignment-controls">
+              <label>对齐方式:</label>
+              <div id="alignment-toggles"></div>
+            </div>
+          </div>
+          <textarea
+            id="markdown-output"
+            readonly
+            placeholder="Markdown 代码将在此处生成..."
+          ></textarea>
+          <div class="export-options">
+            <button class="btn primary" id="copy-markdown">
+              <span class="material-symbols-outlined">content_copy</span> 复制
+            </button>
+            <button class="btn" id="download-markdown">
+              <span class="material-symbols-outlined">download</span> 导出 .md
+              文件
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Excel to Markdown Converter -->
+      <div id="converter" class="tab-content">
+        <div class="panel upload-panel">
+          <h2>
+            <span class="material-symbols-outlined">upload_file</span> 上传
+            Excel 文件
+          </h2>
+          <div id="drop-zone">
+            <span class="material-symbols-outlined drop-icon"
+              >cloud_upload</span
+            >
+            <p>将 .xlsx 或 .xls 文件拖放到此处</p>
+            <p>或</p>
+            <button
+              class="btn primary"
+              onclick="document.getElementById('file-input').click();"
+            >
+              选择文件
+            </button>
+            <input type="file" id="file-input" accept=".xlsx, .xls" hidden />
+          </div>
+          <div id="upload-status"></div>
+          <div id="converter-controls" class="controls" style="display: none">
+            <div class="control-group">
+              <label for="sheet-selector">选择工作表:</label>
+              <select id="sheet-selector" class="select-css"></select>
+            </div>
+            <div class="control-group alignment-controls">
+              <label>对齐方式:</label>
+              <div id="converter-alignment-toggles"></div>
+            </div>
+          </div>
+        </div>
+        <div
+          id="converter-preview-panel"
+          class="panel preview-panel"
+          style="display: none"
+        >
+          <h2>
+            <span class="material-symbols-outlined">preview</span> 转换结果预览
+          </h2>
+          <textarea
+            id="converter-output"
+            readonly
+            placeholder="转换后的 Markdown 代码将在此处显示..."
+          ></textarea>
+          <div class="export-options">
+            <button class="btn primary" id="copy-converted-markdown">
+              <span class="material-symbols-outlined">content_copy</span> 复制
+            </button>
+            <button class="btn" id="download-converted-markdown">
+              <span class="material-symbols-outlined">download</span> 导出 .md
+              文件
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Made with ❤️ for clean Markdown tables.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
